@@ -440,6 +440,65 @@ h2 {
     background-color: var(--navy);
 }
 
+/* BARU: section Prestasi Sekolah menampilkan dua foto piala. */
+.prestasi-sect {
+    background-color: var(--putih);
+    padding: 80px 20px;
+}
+
+.prestasi-sect p {
+    font-size: 13px;
+    color: var(--paragraf);
+    margin-bottom: 32px;
+}
+
+.container-prestasi {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.container-prestasi h2 {
+    font-size: 2rem;
+    color: var(--navy);
+}
+
+.prestasi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.prestasi-item {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    background: var(--biru-muda);
+    box-shadow: 0 12px 24px rgba(11, 37, 69, 0.14);
+}
+
+.prestasi-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 600px) {
+    .prestasi-sect {
+        padding: 44px 16px;
+    }
+
+    .container-prestasi h2 {
+        margin-bottom: 24px;
+    }
+
+    .prestasi-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
 /* Galeri style */
 .galeri-sect {
     background-color: var(--biru-muda);
@@ -1058,35 +1117,6 @@ h2 {
     color: var(--putih);
 }
 
-/* Kolom jebakan bot: disembunyikan dari pengguna */
-.hp-field {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-}
-
-/* Pesan status form */
-.form-status {
-    margin-top: 12px;
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-
-.form-status.sukses {
-    color: #166534;
-}
-
-.form-status.gagal {
-    color: #b91c1c;
-}
-
-.contact-form button:disabled {
-    opacity: 0.7;
-    cursor: wait;
-}
-
 /* Peta */
 .contact-map {
     margin-top: 24px;
@@ -1115,59 +1145,79 @@ h2 {
     text-decoration: underline;
 }
 
-/* Form */
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.contact-form label {
-    font-weight: 600;
+.contact-whatsapp h2 {
+    font-size: 2rem;
     color: var(--navy);
-    margin-top: 10px;
+    margin-bottom: 12px;
 }
 
-.contact-form input,
-.contact-form textarea {
-    font-family: inherit;
-    font-size: 1rem;
-    padding: 12px 14px;
-    border: 1px solid #cdd8e8;
-    border-radius: 10px;
-    background: var(--putih);
+.contact-whatsapp-intro {
     color: var(--paragraf);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    line-height: 1.6;
+    margin-bottom: 20px;
 }
 
-.contact-form textarea {
-    min-height: 160px;
-    resize: vertical;
+.whatsapp-cards {
+    display: grid;
+    gap: 14px;
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
-    outline: none;
-    border-color: var(--biru-sedang);
-    box-shadow: 0 0 0 3px rgba(29, 78, 137, 0.15);
+.whatsapp-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #d5e5dc;
+    border-radius: 14px;
+    background: #f7fcf8;
+    color: var(--paragraf);
+    text-decoration: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.contact-form button {
-    margin-top: 16px;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: var(--navy);
-    color: var(--putih);
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+.whatsapp-card:hover {
+    border-color: #25d366;
+    box-shadow: 0 8px 20px rgba(11, 37, 69, 0.1);
+    color: var(--paragraf);
+    transform: translateY(-2px);
 }
 
-.contact-form button:hover {
-    background: var(--biru-tua);
+.whatsapp-card:focus-visible {
+    outline: 3px solid rgba(37, 211, 102, 0.45);
+    outline-offset: 3px;
+}
+
+.whatsapp-card-icon {
+    display: grid;
+    flex: 0 0 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.whatsapp-card-info {
+    display: grid;
+    gap: 4px;
+}
+
+.whatsapp-card-info strong {
+    color: var(--navy);
+    font-size: 1.05rem;
+}
+
+.whatsapp-card-info span {
+    color: var(--paragraf);
+    font-size: 0.95rem;
+}
+
+.whatsapp-card-arrow {
+    margin-left: auto;
+    color: #168a45;
+    font-size: 1.5rem;
 }
 
 /* Layar kecil: satu kolom */

@@ -1,6 +1,6 @@
 // BARU: tampilkan bagian halaman dengan animasi ringan satu kali saat terlihat.
 const revealTargets = document.querySelectorAll(
-    ".hero-content, .wrap-sjr, .container-gr, .container-galeri, " +
+    ".hero-content, .wrap-sjr, .container-gr, .container-prestasi, .container-galeri, " +
     ".container-eskul, .syarat-container, " +
     ".container-contact, .vm-container, .site-footer .footer-content, " +
     ".site-footer .footer-bottom"

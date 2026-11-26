@@ -4,9 +4,9 @@ Website profil SMP Gita Kirtti 2 Jakarta. Website ini berisi informasi sekolah,
 sejarah, guru dan staf, galeri kegiatan, fasilitas, ekstrakurikuler, persyaratan
 masuk, serta cara menghubungi sekolah.
 
-Website dibuat sebagai situs statis dengan HTML, CSS, dan JavaScript. Tidak ada
-proses build atau instalasi package Node.js yang diperlukan untuk menjalankan
-halaman secara lokal.
+Website utama dibuat sebagai situs statis dengan HTML, CSS, dan JavaScript;
+tidak perlu proses build untuk menjalankannya. Dashboard terpisah menggunakan
+Google Apps Script dan tidak ditanamkan ke dalam website utama.
 
 ## Daftar isi
 
@@ -17,7 +17,7 @@ halaman secara lokal.
 - [Halaman dan konten](#halaman-dan-konten)
 - [JavaScript](#javascript)
 - [Tampilan responsif](#tampilan-responsif)
-- [Formulir kontak](#formulir-kontak)
+- [Dashboard Google Apps Script terpisah](#dashboard-google-apps-script-terpisah)
 - [Mengubah konten dan aset](#mengubah-konten-dan-aset)
 - [Pemeriksaan sebelum publikasi](#pemeriksaan-sebelum-publikasi)
 
@@ -30,11 +30,14 @@ halaman secara lokal.
 - Bagian sejarah dengan foto sekolah dan deskripsi.
 - Carousel guru dan staf dengan tombol, titik indikator, geser sentuh, dan
   autoplay.
+- Koleksi dua foto piala pada section Prestasi Sekolah.
 - Galeri foto kegiatan dengan susunan kartu bertumpuk, tampilan grid, dan
   lightbox.
 - Timeline fasilitas sekolah dengan layout zigzag.
 - Kartu ekstrakurikuler dengan nama kegiatan di atas foto.
-- Formulir kontak melalui EmailJS.
+- Kartu kontak WhatsApp untuk pertanyaan pendaftaran.
+- Dashboard admin terpisah untuk mengelola prestasi, foto galeri, guru/staf,
+  fasilitas, dan ekstrakurikuler melalui Google Apps Script.
 - Animasi masuk ringan saat bagian halaman muncul ketika digulir.
 - Dukungan preferensi aksesibilitas `prefers-reduced-motion`.
 - Halaman khusus visi dan misi.
@@ -45,10 +48,13 @@ halaman secara lokal.
 - CSS3 untuk tampilan, layout, breakpoint, transisi, dan animasi.
 - JavaScript browser tanpa framework untuk navigasi, carousel, galeri, formulir,
   dan animasi masuk.
+- Google Sheets sebagai database dashboard terpisah.
+- Google Apps Script sebagai API dan backend dashboard.
+- Google Drive sebagai penyimpanan foto dashboard.
+- Google Apps Script sebagai pilihan dashboard admin terpisah.
 - Bootstrap 5.3.3 dimuat melalui CDN pada halaman utama.
 - Poppins dan Quicksand dimuat melalui Google Fonts. Halaman Visi dan Misi
   memuat Poppins.
-- EmailJS Browser SDK v4 untuk pengiriman formulir kontak.
 - Google Maps Embed untuk peta pada bagian kontak.
 
 Beberapa fitur memerlukan koneksi internet karena library, font, peta, dan
@@ -60,6 +66,12 @@ pengiriman formulir dimuat dari layanan eksternal.
 .
 ├── index.html                    # Halaman utama dan bagian profil sekolah
 ├── visi-misi.html                # Halaman visi dan misi
+├── google-apps-script-dashboard/
+│   ├── Code.gs                   # Backend dan fungsi admin
+│   ├── Index.html                # Struktur HTML dashboard
+│   ├── Style.html                # Tampilan dashboard
+│   ├── JavaScript.html           # Interaksi dashboard
+│   └── SETUP.md                  # Langkah setup Google Apps Script
 └── src/
     ├── asset/
     │   ├── icon/                 # Favicon dan aset ikon
@@ -67,13 +79,14 @@ pengiriman formulir dimuat dari layanan eksternal.
     │       ├── eskul/            # Foto ekstrakurikuler
     │       ├── fasilitas/        # Foto fasilitas sekolah
     │       ├── guru/             # Foto guru yang tersedia
+    │       ├── prestasi/         # Foto koleksi piala sekolah
     │       └── kegiatan/         # Foto galeri kegiatan
     ├── css/
-    │   └── style.css             # Seluruh style desktop dan responsif
+    │   └── style.css             # Seluruh style website publik
     └── js/
-        ├── contact.js            # Pengiriman formulir melalui EmailJS
         ├── navbar-mobile.js      # Interaksi menu hamburger
         ├── script.js             # Navbar scroll, carousel, dan galeri
+        ├── google-sheets-content.js # Sinkron konten dari Google Apps Script
         └── scroll-reveal.js      # Animasi masuk saat menggulir
 ```
 
@@ -118,12 +131,13 @@ Urutan bagian pada halaman utama:
 2. **Sejarah Sekolah** — foto sekolah dan ringkasan sejarah yayasan serta
    sekolah.
 3. **Guru dan Staf** — kartu profil dalam carousel.
-4. **Galeri Kegiatan** — foto kegiatan siswa, dengan mode tumpukan dan grid.
-5. **Fasilitas Sekolah** — informasi fasilitas dalam timeline zigzag.
-6. **Ekstrakurikuler** — foto dan nama kegiatan.
-7. **Persyaratan Masuk** — daftar dokumen dan alur pendaftaran.
-8. **Kontak** — alamat, informasi kontak, peta, dan formulir pesan.
-9. **Footer** — identitas sekolah dan tautan cepat.
+4. **Prestasi Sekolah** — dua foto koleksi piala sekolah.
+5. **Galeri Kegiatan** — foto kegiatan siswa, dengan mode tumpukan dan grid.
+6. **Fasilitas Sekolah** — informasi fasilitas dalam timeline zigzag.
+7. **Ekstrakurikuler** — foto dan nama kegiatan.
+8. **Persyaratan Masuk** — daftar dokumen dan alur pendaftaran.
+9. **Kontak** — alamat, informasi kontak, peta, dan kartu WhatsApp.
+10. **Footer** — identitas sekolah dan tautan cepat.
 
 ### Halaman Visi dan Misi — `visi-misi.html`
 
@@ -164,11 +178,11 @@ area layar. Setiap elemen dianimasikan satu kali. Kartu fasilitas ditampilkan
 bertahap ketika pengguna menggulir. Jika `IntersectionObserver` tidak didukung
 atau preferensi pengurangan animasi aktif, konten langsung ditampilkan.
 
-### `src/js/contact.js`
+### `src/js/google-sheets-content.js`
 
-Mengirim isi formulir menggunakan EmailJS. Saat proses pengiriman berlangsung,
-tombol submit dinonaktifkan sementara. Formulir menampilkan pesan sukses atau
-gagal dan memiliki kolom jebakan untuk membantu mengurangi spam.
+Mengambil prestasi, foto kegiatan, guru/staf, fasilitas, dan ekstrakurikuler
+dari Web App Google Apps Script. Jika URL belum dikonfigurasi atau permintaan
+gagal, konten statis yang sudah ada di HTML tetap ditampilkan sebagai fallback.
 
 ## Tampilan responsif
 
@@ -186,28 +200,24 @@ Selain breakpoint tersebut, ukuran beberapa teks menggunakan `clamp()` agar
 menyesuaikan lebar viewport. Periksa tampilan di perangkat yang berbeda setelah
 mengubah isi atau style.
 
-## Formulir kontak
+## Dashboard Google Apps Script terpisah
 
-Formulir berada pada bagian Kontak di `index.html`. Integrasi menggunakan
-EmailJS Browser SDK v4 yang dimuat melalui CDN, sedangkan pengiriman diatur
-dalam `src/js/contact.js`.
+Dashboard admin tidak ditanamkan ke dalam website utama. File dashboard berada
+di folder `google-apps-script-dashboard/` dan harus dibuat sebagai project
+Google Apps Script yang terpisah.
 
-Untuk mengubah konfigurasi EmailJS:
+### Struktur file Apps Script
 
-1. Pastikan layanan EmailJS dan template pesan tersedia pada akun yang
-   digunakan.
-2. Periksa public key, service ID, dan template ID pada konstanta di
-   `src/js/contact.js`.
-3. Sesuaikan nama field form dan placeholder template EmailJS agar cocok.
-4. Kirim pesan uji dan periksa status berhasil maupun gagal.
+1. Buat project kosong di Google Apps Script.
+2. Tambahkan `Code.gs`.
+3. Tambahkan `Index.html`, `Style.html`, dan `JavaScript.html`.
+4. Ikuti pengaturan Spreadsheet, Google Drive, dan Script Properties pada
+   `google-apps-script-dashboard/SETUP.md`.
+5. Deploy project sebagai Web App.
 
-Public key EmailJS digunakan dari browser dan bukan pengganti pengamanan
-konfigurasi akun. Jangan menaruh password, private key, token rahasia, atau
-kredensial server di HTML maupun JavaScript yang dikirim ke browser.
-
-Informasi nomor telepon, alamat email, jam operasional, dan beberapa detail
-pendaftaran masih memiliki placeholder `[ISI: ...]` di halaman. Ganti dengan
-informasi resmi sebelum website dipublikasikan.
+Dashboard dapat mengelola prestasi, foto galeri, guru/staf, fasilitas, dan
+ekstrakurikuler. Data disimpan di Google Sheets dan foto di Google Drive.
+Data disimpan di Google Sheets dan foto disimpan di Google Drive.
 
 ## Mengubah konten dan aset
 
@@ -215,10 +225,10 @@ informasi resmi sebelum website dipublikasikan.
 - **Warna, layout, breakpoint, tipografi, dan animasi CSS:** edit
   `src/css/style.css`.
 - **Logo sekolah:** gunakan aset di `src/asset/images/smp-gita-tirtti-2.png`.
-- **Foto guru:** perbarui elemen kartu guru di `index.html` dan pastikan path
-  gambar berada di dalam `src/asset/images/`.
-- **Foto kegiatan, fasilitas, dan ekstrakurikuler:** letakkan file pada folder
-  kategori yang sesuai, lalu perbarui atribut `src` pada HTML.
+- **Konten guru dan kegiatan:** sinkronkan dari Google Apps Script atau pertahankan
+  konten statis yang sudah ada sebagai fallback.
+- **Dashboard terpisah:** lihat folder `google-apps-script-dashboard/` untuk
+  setup prestasi, galeri, guru/staf, fasilitas, dan ekstrakurikuler.
 - **Perilaku menu mobile:** edit `src/js/navbar-mobile.js`.
 - **Carousel dan galeri:** edit `src/js/script.js`.
 - **Animasi saat scroll:** edit `src/js/scroll-reveal.js` serta class terkait
@@ -238,7 +248,10 @@ dimuat di server lokal maupun hosting statis.
   **Rapikan kembali**.
 - Periksa bahwa timeline fasilitas tetap zigzag dan kartu muncul bertahap.
 - Periksa kartu ekstrakurikuler dan urutan konten pada ponsel.
-- Kirim formulir kontak uji dan pastikan konfigurasi EmailJS masih aktif.
+- Klik kedua kartu WhatsApp dan pastikan tautan membuka nomor yang benar dengan
+  pesan pendaftaran yang sudah terisi.
+- Jika dashboard dipakai, deploy project Google Apps Script dan coba login,
+  tambah berita, ubah profil, upload galeri, serta kelola guru/staf.
 - Periksa console browser untuk error JavaScript dan aset yang tidak ditemukan.
 - Ganti semua placeholder informasi sekolah dan pendaftaran dengan data resmi.
 - Pastikan navigasi keyboard dan pengaturan `prefers-reduced-motion` tetap

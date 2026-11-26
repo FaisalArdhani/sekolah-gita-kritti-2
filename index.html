@@ -9,6 +9,10 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
     <!-- Link Google Font poopins -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,6 +48,7 @@
             </ul>
           </li>
           <li><a href="#guru">Guru</a></li>
+          <li><a href="#prestasi">Prestasi</a></li>
           <li><a href="#galery">Galeri</a></li>
           <li><a href="#fasilitas">Fasilitas</a></li>
           <li><a href="#eskul">Ekstrakurikuler</a></li>
@@ -82,6 +87,7 @@
             </ul>
           </li>
           <li><a href="#guru">Guru</a></li>
+          <li><a href="#prestasi">Prestasi</a></li>
           <li><a href="#galery">Galeri</a></li>
           <li><a href="#fasilitas">Fasilitas</a></li>
           <li><a href="#eskul">Ekstrakurikuler</a></li>
@@ -425,6 +431,30 @@
         </div>
       </section>
 
+      <!-- BARU: Section Prestasi Sekolah -->
+      <section class="prestasi-sect" id="prestasi">
+        <div class="container-prestasi">
+          <h2>Prestasi Sekolah</h2>
+          <p>Prestasi yang sekolah dapatkan</p>
+          <div class="prestasi-grid">
+            <figure class="prestasi-item">
+              <img
+                src="./src/asset/images/prestasi/piala1.jpeg"
+                alt="Deretan piala prestasi SMP Gita Kirtti 2"
+                loading="lazy"
+              />
+            </figure>
+            <figure class="prestasi-item">
+              <img
+                src="./src/asset/images/prestasi/piala2.jpeg"
+                alt="Koleksi piala SMP Gita Kirtti 2"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <!-- Galeri Section -->
       <section class="galeri-sect" id="galery">
         <div class="container-galeri">
@@ -629,14 +659,43 @@
 
             <article class="fasilitas-card">
               <img
-                src="./src/asset/images/fasilitas/toilet.jpeg"
-                alt="Toilet SMP Gita Kirtti 2"
+                src="./src/asset/images/fasilitas/Toilet-bawah.jpeg"
+                alt="Toilet lantai bawah SMP Gita Kirtti 2"
                 loading="lazy"
               />
               <div class="fasilitas-info">
-                <h3>Toilet</h3>
+                <h3>Toilet Lantai Bawah</h3>
                 <p>
                   Sarana sanitasi yang digunakan oleh seluruh warga sekolah.
+                </p>
+              </div>
+            </article>
+
+            <article class="fasilitas-card">
+              <img
+                src="./src/asset/images/fasilitas/Toilet-Atas.jpeg"
+                alt="Toilet lantai atas SMP Gita Kirtti 2"
+                loading="lazy"
+              />
+              <div class="fasilitas-info">
+                <h3>Toilet Lantai Atas</h3>
+                <p>
+                  Sarana sanitasi yang digunakan oleh seluruh warga sekolah.
+                </p>
+              </div>
+            </article>
+
+            <article class="fasilitas-card">
+              <img
+                src="./src/asset/images/fasilitas/cctv.jpeg"
+                alt="CCTV di lingkungan SMP Gita Kirtti 2"
+                loading="lazy"
+              />
+              <div class="fasilitas-info">
+                <h3>CCTV</h3>
+                <p>
+                  Kamera pengawas untuk membantu menjaga keamanan lingkungan
+                  sekolah.
                 </p>
               </div>
             </article>
@@ -692,19 +751,23 @@
         <div class="syarat-container">
           <h2>Persyaratan Masuk</h2>
           <p class="syarat-intro">
-            [ISI: kalimat pengantar singkat, misalnya tahun ajaran dan info umum
-            pendaftaran]
+            Berikut ini adalah persyaratan dan alur masuk ke Sekolah SMP Gita
+            Kirrti 2
           </p>
 
           <div class="syarat-grid">
-            <!-- DUMMY: ganti dengan syarat resmi dari sekolah -->
             <article class="syarat-card">
               <h3>Dokumen yang Disiapkan</h3>
               <ul class="syarat-list">
                 <li>Fotokopi akta kelahiran</li>
                 <li>Fotokopi kartu keluarga</li>
-                <li>Fotokopi ijazah atau surat keterangan lulus SD/MI</li>
-                <li>Fotokopi rapor terakhir</li>
+                <li>
+                  Fotokopi ijazah atau surat keterangan lulus SD/MI (Legalisir
+                  Asli)
+                </li>
+                <li>
+                  Fotokopi raport terakhir (legalisir asli / Nilai Sidanira)
+                </li>
                 <li>Pas foto terbaru</li>
                 <li>Fotokopi KTP orang tua atau wali</li>
               </ul>
@@ -747,7 +810,7 @@
               </div>
               <div>
                 <dt>Telepon</dt>
-                <dd>[ISI: nomor telepon sekolah]</dd>
+                <dd>+62 888-8302-397</dd>
               </div>
               <div>
                 <dt>Email</dt>
@@ -755,7 +818,7 @@
               </div>
               <div>
                 <dt>Jam Operasional</dt>
-                <dd>[ISI: hari dan jam layanan]</dd>
+                <dd>08.00 - 12.00</dd>
               </div>
             </dl>
 
@@ -779,49 +842,45 @@
             </a>
           </div>
 
-          <!-- Kolom kanan: form -->
-          <form class="contact-form">
-            <label for="name">Nama</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder="Nama lengkap Anda"
-              autocomplete="name"
-              required
-            />
-
-            <label for="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="nama@email.com"
-              autocomplete="email"
-              required
-            />
-
-            <label for="message">Pesan</label>
-            <textarea
-              id="message"
-              name="message"
-              placeholder="Tulis pesan Anda di sini..."
-              required
-            ></textarea>
-
-            <div class="hp-field" aria-hidden="true">
-              <label for="website">Website</label>
-              <input
-                type="text"
-                id="website"
-                name="website"
-                tabindex="-1"
-                autocomplete="off"
-              />
+          <div class="contact-whatsapp">
+            <h2>Hubungi Kami via WhatsApp</h2>
+            <p class="contact-whatsapp-intro">
+              Pilih kontak untuk bertanya tentang pendaftaran. Pesan akan
+              disiapkan otomatis di WhatsApp.
+            </p>
+            <div class="whatsapp-cards">
+              <a
+                class="whatsapp-card"
+                href="https://wa.me/6285695772043?text=Permisi%20saya%20tertarik%20untuk%20daftar%20sekolah%20disini%2C%20bagaimana%20cara%20mendaftar%20nya"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="whatsapp-card-icon" aria-hidden="true"
+                  ><i class="fa-brands fa-whatsapp" aria-hidden="true"></i
+                ></span>
+                <span class="whatsapp-card-info">
+                  <strong>Kepala Sekolah</strong>
+                  <span>+62 856-9577-2043</span>
+                </span>
+                <span class="whatsapp-card-arrow" aria-hidden="true">→</span>
+              </a>
+              <a
+                class="whatsapp-card"
+                href="https://wa.me/628888302397?text=Permisi%20saya%20tertarik%20untuk%20daftar%20sekolah%20disini%2C%20bagaimana%20cara%20mendaftar%20nya"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="whatsapp-card-icon" aria-hidden="true"
+                  ><i class="fa-brands fa-whatsapp" aria-hidden="true"></i
+                ></span>
+                <span class="whatsapp-card-info">
+                  <strong>TU SMP Giki</strong>
+                  <span>+62 888-8302-397</span>
+                </span>
+                <span class="whatsapp-card-arrow" aria-hidden="true">→</span>
+              </a>
             </div>
-            <button type="submit">Kirim Pesan</button>
-            <p class="form-status" role="status"></p>
-          </form>
+          </div>
         </div>
       </section>
     </main>
@@ -849,6 +908,7 @@
             <li><a href="#home">Beranda</a></li>
             <li><a href="#sejarah">Sejarah Sekolah</a></li>
             <li><a href="#guru">Guru dan Staf</a></li>
+            <li><a href="#prestasi">Prestasi</a></li>
             <li><a href="#galery">Galeri</a></li>
             <li><a href="#fasilitas">Fasilitas</a></li>
             <li><a href="#eskul">Ekstrakurikuler</a></li>
@@ -864,8 +924,8 @@
               Jl. Sunter Jaya IV/2, Kel. Sunter Jaya, Kec. Tanjung Priok,
               Jakarta Utara
             </p>
-            <p>[ISI: nomor telepon sekolah]</p>
-            <p>[ISI: email resmi sekolah]</p>
+            <p>+62 888-8302-397</p>
+            <p>smpgiki2jkt@gmail.com</p>
           </address>
         </div>
       </div>
@@ -880,12 +940,11 @@
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
       crossorigin="anonymous"
     ></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <!-- BARU: logika terpisah untuk hamburger; script.js asli tidak diubah. -->
     <script src="./src/js/navbar-mobile.js"></script>
     <!-- BARU: animasi masuk ringan untuk bagian halaman. -->
     <script src="./src/js/scroll-reveal.js"></script>
     <script src="./src/js/script.js"></script>
-    <script src="./src/js/contact.js"></script>
+    <script src="./src/js/google-sheets-content.js"></script>
   </body>
 </html>

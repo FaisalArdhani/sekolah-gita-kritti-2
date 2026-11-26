@@ -13,7 +13,7 @@ const jalur = document.querySelector(".daftar-gr");
 const sebelum = document.querySelector(".carousel-btn.prev");
 const selanjut = document.querySelector(".carousel-btn.next");
 const dots = document.querySelector(".carousel-dots");
-const cards = document.querySelectorAll(".card-gr");
+const kartuGuru = () => jalur.querySelectorAll(".card-gr");
 
 // Berapa kartu yang tampil per halaman (dibaca dari CSS, berubah di layar kecil)
 function hitungPerView() {
@@ -24,13 +24,14 @@ function hitungPerView() {
 // Berapa piksel jalur digeser untuk pindah satu halaman
 function hitungLangkah() {
     const perView = hitungPerView();
+    const cards = kartuGuru();
     const kartuAwal = cards[0];
     const kartuTujuan = cards[perView] || cards[cards.length - 1];
     return kartuTujuan.offsetLeft - kartuAwal.offsetLeft || jalur.clientWidth;
 }
 
 function jumlahHalaman() {
-    return Math.ceil(cards.length / hitungPerView());
+    return Math.ceil(kartuGuru().length / hitungPerView());
 }
 
 // Halaman yang sedang tampil (dihitung dari posisi geser)
@@ -81,6 +82,8 @@ sebelum.addEventListener("click", () => {
 // Titik ikut berubah saat digeser, dan dibuat ulang saat ukuran layar berubah
 jalur.addEventListener("scroll", perbarui);
 window.addEventListener("resize", buatDots);
+document.addEventListener("sanity-content-updated", buatDots);
+document.addEventListener("google-sheets-content-updated", buatDots);
 
 buatDots();
 
@@ -127,19 +130,26 @@ document.addEventListener("visibilitychange", () => {
 
 mulaiAutoplay();
 
+const stage = document.getElementById("galeriStage");
+const galeri = document.getElementById("galeriContent");
+const petunjuk = document.getElementById("galeriPetunjuk");
+const tombolTutup = document.getElementById("galeriTutup");
+
+const TINGGI_TUMPUK = 340; // tinggi area saat bertumpuk (px)
+const SUDUT_KIPAS = 6;     // makin besar, kipas makin lebar
+
 // ===== Lightbox galeri =====
-const galeriItems = document.querySelectorAll(".galeri-item");
 const lightbox = document.querySelector("#lightbox");
 const lightboxImg = lightbox.querySelector("img");
 const tutupLightbox = lightbox.querySelector(".lightbox-close");
 
-galeriItems.forEach((item) => {
-    item.addEventListener("click", () => {
-        const foto = item.querySelector("img");
-        lightboxImg.src = foto.src;
-        lightboxImg.alt = foto.alt;
-        lightbox.showModal();
-    });
+galeri.addEventListener("click", (e) => {
+    const item = e.target.closest(".galeri-item");
+    if (!item || !galeri.contains(item)) return;
+    const foto = item.querySelector("img");
+    lightboxImg.src = foto.src;
+    lightboxImg.alt = foto.alt;
+    lightbox.showModal();
 });
 
 tutupLightbox.addEventListener("click", () => lightbox.close());
@@ -150,14 +160,7 @@ lightbox.addEventListener("click", (e) => {
 });
 
 
-const stage = document.getElementById("galeriStage");
-const galeri = document.getElementById("galeriContent");
-const items = galeri.querySelectorAll(".galeri-item");
-const petunjuk = document.getElementById("galeriPetunjuk");
-const tombolTutup = document.getElementById("galeriTutup");
 
-const TINGGI_TUMPUK = 340; // tinggi area saat bertumpuk (px)
-const SUDUT_KIPAS = 6;     // makin besar, kipas makin lebar
 
 // BARU: gunakan tinggi tumpukan dari CSS agar ukurannya menyesuaikan perangkat.
 function tinggiTumpukan() {
@@ -168,6 +171,7 @@ function tinggiTumpukan() {
 }
 
 function aturTumpukan() {
+    const items = galeri.querySelectorAll(".galeri-item");
     const lebar = galeri.clientWidth;
     const jumlah = items.length;
     const tinggi = tinggiTumpukan();
@@ -218,4 +222,6 @@ galeri.addEventListener(
 tombolTutup.addEventListener("click", tutup);
 window.addEventListener("resize", aturTumpukan);
 window.addEventListener("load", aturTumpukan);
+document.addEventListener("sanity-content-updated", aturTumpukan);
+document.addEventListener("google-sheets-content-updated", aturTumpukan);
 aturTumpukan();
